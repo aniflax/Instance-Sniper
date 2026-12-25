@@ -5,6 +5,8 @@ Oracle Cloud's Always Free ARM instance (`VM.Standard.A1.Flex`) often fails with
 every 15 minutes, retries about once a minute, emails you when the instance is created,
 and then switches itself off.
 
+By default you get 2 OCPUs, 12 GB RAM, a 200 GB boot volume and Ubuntu 24.04.
+
 ## Setup
 
 Using your own copy? Fork this repo first, then open the **Actions** tab and enable workflows.
@@ -51,10 +53,12 @@ Add these under **Settings > Secrets and variables > Actions > Variables**.
 | `INSTANCE_NAME` | `free-arm` |
 | `OCPUS` | `2` |
 | `MEMORY_GB` | `12` |
-| `BOOT_VOLUME_GB` | `50` (Always Free covers 200 GB in total across all your disks) |
+| `BOOT_VOLUME_GB` | `200` |
 | `UBUNTU_VERSION` | `24.04` |
 
-Check Oracle's current Always Free limits before raising the size.
+The 200 GB boot volume uses the whole Always Free storage allowance, which is shared by all
+your disks. If you already have other disks, set `BOOT_VOLUME_GB` lower (minimum 50).
+Check Oracle's current Always Free limits before raising any of these.
 
 ## Good to know
 

@@ -16,7 +16,7 @@ SHAPE = "VM.Standard.A1.Flex"
 NAME = os.environ.get("INSTANCE_NAME") or "free-arm"
 OCPUS = float(os.environ.get("OCPUS") or 2)
 MEMORY_GB = float(os.environ.get("MEMORY_GB") or 12)
-BOOT_VOLUME_GB = int(os.environ.get("BOOT_VOLUME_GB") or 50)
+BOOT_VOLUME_GB = int(os.environ.get("BOOT_VOLUME_GB") or 200)
 UBUNTU_VERSION = os.environ.get("UBUNTU_VERSION") or "24.04"
 # The SDK's ConnectTimeout is not a subclass of its RequestException.
 NETWORK_ERRORS = (oci.exceptions.RequestException, oci.exceptions.ConnectTimeout)
