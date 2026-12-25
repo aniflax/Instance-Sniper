@@ -51,6 +51,7 @@ Add these under **Settings > Secrets and variables > Actions > Variables**.
 | `INSTANCE_NAME` | `free-arm` |
 | `OCPUS` | `2` |
 | `MEMORY_GB` | `12` |
+| `BOOT_VOLUME_GB` | `50` (Always Free covers 200 GB in total across all your disks) |
 | `UBUNTU_VERSION` | `24.04` |
 
 Check Oracle's current Always Free limits before raising the size.

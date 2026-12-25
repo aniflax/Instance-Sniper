@@ -16,6 +16,7 @@ SHAPE = "VM.Standard.A1.Flex"
 NAME = os.environ.get("INSTANCE_NAME") or "free-arm"
 OCPUS = float(os.environ.get("OCPUS") or 2)
 MEMORY_GB = float(os.environ.get("MEMORY_GB") or 12)
+BOOT_VOLUME_GB = int(os.environ.get("BOOT_VOLUME_GB") or 50)
 UBUNTU_VERSION = os.environ.get("UBUNTU_VERSION") or "24.04"
 # The SDK's ConnectTimeout is not a subclass of its RequestException.
 NETWORK_ERRORS = (oci.exceptions.RequestException, oci.exceptions.ConnectTimeout)
@@ -102,7 +103,9 @@ def launch(compute, compartment, domain, subnet_id, image_id):
             display_name=NAME,
             shape=SHAPE,
             shape_config=models.LaunchInstanceShapeConfigDetails(ocpus=OCPUS, memory_in_gbs=MEMORY_GB),
-            source_details=models.InstanceSourceViaImageDetails(image_id=image_id),
+            source_details=models.InstanceSourceViaImageDetails(
+                image_id=image_id, boot_volume_size_in_gbs=BOOT_VOLUME_GB
+            ),
             create_vnic_details=models.CreateVnicDetails(subnet_id=subnet_id, assign_public_ip=True),
             metadata={"ssh_authorized_keys": os.environ["SSH_PUBLIC_KEY"].strip()},
         ),
@@ -158,6 +161,7 @@ def report(compute, network, compartment, region, instance):
         "Your Oracle ARM instance is ready",
         f"Name:      {instance.display_name}\n"
         f"Shape:     {SHAPE}, {OCPUS:g} OCPU, {MEMORY_GB:g} GB RAM\n"
+        f"Disk:      {BOOT_VOLUME_GB} GB\n"
         f"Region:    {region}\n"
         f"Public IP: {ip or 'pending'}\n"
         f"Connect:   {connect}\n\n"

@@ -35,6 +35,7 @@ jobs:
           INSTANCE_NAME: ${{ vars.INSTANCE_NAME }}
           OCPUS: ${{ vars.OCPUS }}
           MEMORY_GB: ${{ vars.MEMORY_GB }}
+          BOOT_VOLUME_GB: ${{ vars.BOOT_VOLUME_GB }}
           UBUNTU_VERSION: ${{ vars.UBUNTU_VERSION }}
       - name: Switch the sniper off (instance created, or setup needs fixing)
         if: always() && steps.snipe.outputs.stop == 'true'
