@@ -1,0 +1,43 @@
+name: 2 - Sniper
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 15 minutes, offset from the hour because GitHub delays jobs at busy times.
+    - cron: "7,22,37,52 * * * *"
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: sniper
+
+jobs:
+  snipe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - id: snipe
+        run: python sniper.py
+        env:
+          OCI_CONFIG: ${{ secrets.OCI_CONFIG }}
+          OCI_PRIVATE_KEY: ${{ secrets.OCI_PRIVATE_KEY }}
+          SSH_PUBLIC_KEY: ${{ secrets.SSH_PUBLIC_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          INSTANCE_NAME: ${{ vars.INSTANCE_NAME }}
+          OCPUS: ${{ vars.OCPUS }}
+          MEMORY_GB: ${{ vars.MEMORY_GB }}
+          UBUNTU_VERSION: ${{ vars.UBUNTU_VERSION }}
+      - name: Switch the sniper off (instance created, or setup needs fixing)
+        if: always() && steps.snipe.outputs.stop == 'true'
+        run: gh workflow disable sniper.yml --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
