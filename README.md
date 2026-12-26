@@ -56,6 +56,9 @@ Add these under **Settings > Secrets and variables > Actions > Variables**.
 | `BOOT_VOLUME_GB` | `200` |
 | `UBUNTU_VERSION` | `24.04` |
 
+`INSTANCE_NAME` sets both the instance's display name in the Oracle console and its hostname,
+so after you connect the shell prompt reads `ubuntu@<INSTANCE_NAME>` (e.g. `ubuntu@free-arm`).
+
 The 200 GB boot volume uses the whole Always Free storage allowance, which is shared by all
 your disks. If you already have other disks, set `BOOT_VOLUME_GB` lower (minimum 50).
 Check Oracle's current Always Free limits before raising any of these.
