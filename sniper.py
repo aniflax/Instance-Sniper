@@ -2,6 +2,7 @@
 
 GitHub Actions logs on public repos are public, so never print IPs, OCIDs or emails.
 """
+import base64
 import configparser
 import os
 import re
@@ -94,6 +95,13 @@ def find_existing(compute, compartment):
     return None
 
 
+def cloud_init():
+    # Make the instance name itself after NAME, so the shell prompt reads ubuntu@<name>.
+    host = re.sub(r"[^a-z0-9-]", "-", NAME.lower()).strip("-") or "instance"
+    config = f"#cloud-config\npreserve_hostname: false\nhostname: {host}\nfqdn: {host}\n"
+    return base64.b64encode(config.encode()).decode()
+
+
 def launch(compute, compartment, domain, subnet_id, image_id):
     models = oci.core.models
     return compute.launch_instance(
@@ -107,7 +115,10 @@ def launch(compute, compartment, domain, subnet_id, image_id):
                 image_id=image_id, boot_volume_size_in_gbs=BOOT_VOLUME_GB
             ),
             create_vnic_details=models.CreateVnicDetails(subnet_id=subnet_id, assign_public_ip=True),
-            metadata={"ssh_authorized_keys": os.environ["SSH_PUBLIC_KEY"].strip()},
+            metadata={
+                "ssh_authorized_keys": os.environ["SSH_PUBLIC_KEY"].strip(),
+                "user_data": cloud_init(),
+            },
         ),
         retry_strategy=oci.retry.NoneRetryStrategy(),
     ).data
