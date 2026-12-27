@@ -1,9 +1,9 @@
 # Instance Sniper
 
 Oracle Cloud's Always Free ARM instance (`VM.Standard.A1.Flex`) often fails with
-"Out of host capacity". This project keeps trying for you on GitHub Actions: it starts
-every 15 minutes, retries about once a minute, emails you when the instance is created,
-and then switches itself off.
+"Out of host capacity". This project keeps trying for you on GitHub Actions overnight
+(1:00-6:00 AM IST), when Oracle has spare capacity: it starts every 15 minutes, retries
+about once a minute, emails you when the instance is created, and then switches itself off.
 
 By default you get 2 OCPUs, 12 GB RAM, a 200 GB boot volume and Ubuntu 24.04.
 

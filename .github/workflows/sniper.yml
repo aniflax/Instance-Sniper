@@ -3,8 +3,12 @@ name: 2 - Sniper
 on:
   workflow_dispatch:
   schedule:
-    # Every 15 minutes, offset from the hour because GitHub delays jobs at busy times.
-    - cron: "7,22,37,52 * * * *"
+    # Only overnight in India (1:00-6:00 AM IST), when Oracle has spare capacity.
+    # GitHub cron is UTC and IST is UTC+5:30, so this window is 19:30-00:30 UTC.
+    # Minutes are offset from the hour because GitHub delays jobs at busy times.
+    - cron: "37,52 19 * * *"       # 01:07, 01:22 IST
+    - cron: "7,22,37,52 20-23 * * *" # 01:37-05:22 IST
+    - cron: "7,22 0 * * *"          # 05:37, 05:52 IST
 
 permissions:
   contents: read
